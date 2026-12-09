@@ -1,6 +1,6 @@
 # Portfolio 3D · Julio Salvino
 
-Rodar: `npm install` e depois `npm run dev`. Para publicar: `npm run build`, que gera a pasta `dist/` (estática, serve em Vercel, Netlify ou GitHub Pages).
+Rodar: `npm install` e depois `npm run dev`. Publicar no GitHub Pages: `npm run deploy` (gera `dist/` e envia para o branch `gh-pages`).
 
 - Textos: `src/content.js`
 - Foto: coloque em `public/img/foto.jpg`
