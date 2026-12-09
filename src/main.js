@@ -15,7 +15,7 @@ const state = {
   vehicle: saved.vehicle || 'h2',
   found: saved.found || [],
   best: saved.best || null,
-  available: { h2: true, akira: true, dragao: true, f1: false },
+  available: { h2: true, akira: true, dragao: true, goku: true, f1: false },
   get orbs() { return this.found.length; },
 };
 const save = () => localStorage.setItem(KEY, JSON.stringify({ vehicle: state.vehicle, found: state.found, best: state.best }));
@@ -141,19 +141,50 @@ function updateCamera(dt) {
     // enquadra veículo + ponto de interesse
     const mid = new THREE.Vector3().lerpVectors(v, focus, 0.5);
     const dir = new THREE.Vector3(v.x - focus.x, 0, v.z - focus.z).normalize();
-    const dist = Math.max(42, v.distanceTo(focus) * 2);
+    const dist = Math.max(42, v.distanceTo(focus) * 2) * cam.zoom;
     camPos.set(mid.x + dir.x * dist * 0.8 - dir.z * dist * 0.5, mid.y + dist * 0.55, mid.z + dir.z * dist * 0.8 + dir.x * dist * 0.5);
     look.copy(mid);
   } else {
-    const fly = vehicle.voa ? 1.4 : 1;
-    camPos.set(v.x - Math.sin(h) * 26 * fly, v.y + 15 * fly, v.z - Math.cos(h) * 26 * fly);
-    look.set(v.x + Math.sin(h) * 8, v.y + 2, v.z + Math.cos(h) * 8);
+    // câmera orbital: giro (yaw), inclinação (pitch) e zoom controlados pelo usuário
+    if (!cam.dragging && Math.abs(vehicle.speed) > 6 && cam.follow) cam.yaw *= Math.pow(0.35, dt);
+    const fly = vehicle.voa ? 1.35 : 1;
+    const dist = 30 * fly * cam.zoom, a = h + Math.PI + cam.yaw;
+    camPos.set(v.x + Math.sin(a) * Math.cos(cam.pitch) * dist, v.y + Math.sin(cam.pitch) * dist, v.z + Math.cos(a) * Math.cos(cam.pitch) * dist);
+    const ahead = 8 * Math.min(cam.zoom, 1);
+    look.set(v.x + Math.sin(h) * ahead, v.y + 2, v.z + Math.cos(h) * ahead);
   }
-  const k = 1 - Math.pow(focus ? 0.12 : 0.02, dt);
+  const k = 1 - Math.pow(focus ? 0.12 : cam.dragging ? 0.000001 : 0.02, dt);
   camera.position.lerp(camPos, k);
   camLook.lerp(look, k);
   camera.lookAt(camLook);
 }
+
+// ---------- Controle da câmera: arrastar gira, roda/pinça/botões dão zoom ----------
+const cam = { yaw: 0, pitch: 0.52, zoom: 1, dragging: false, follow: true };
+const ZMIN = 0.35, ZMAX = 3;
+function setZoom(z) { cam.zoom = THREE.MathUtils.clamp(z, ZMIN, ZMAX); }
+function resetCam() { cam.yaw = 0; cam.pitch = 0.52; cam.zoom = 1; }
+canvas.addEventListener('wheel', e => { e.preventDefault(); setZoom(cam.zoom * Math.exp(e.deltaY * 0.0012)); }, { passive: false });
+const pointers = new Map(); let pinch0 = 0, zoom0 = 1;
+canvas.addEventListener('pointerdown', e => {
+  pointers.set(e.pointerId, [e.clientX, e.clientY]); canvas.setPointerCapture(e.pointerId);
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); zoom0 = cam.zoom; }
+});
+canvas.addEventListener('pointermove', e => {
+  const prev = pointers.get(e.pointerId); if (!prev) return;
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    setZoom(zoom0 * pinch0 / Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])));
+    cam.dragging = true; return;
+  }
+  if (!downAt || (!cam.dragging && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 8)) return;
+  cam.dragging = true; canvas.style.cursor = 'grabbing';
+  cam.yaw -= (e.clientX - prev[0]) * 0.008;
+  cam.pitch = THREE.MathUtils.clamp(cam.pitch + (e.clientY - prev[1]) * 0.005, 0.08, 1.45);
+});
+const endPointer = e => { pointers.delete(e.pointerId); if (!pointers.size) setTimeout(() => { cam.dragging = false; canvas.style.cursor = ''; }, 0); };
+canvas.addEventListener('pointerup', endPointer); canvas.addEventListener('pointercancel', endPointer);
 
 // ---------- Entrada ----------
 const input = { fwd: false, back: false, left: false, right: false, turbo: false };
@@ -175,6 +206,9 @@ addEventListener('keydown', e => {
   }
   if ((e.code === 'KeyE' || e.code === 'Enter') && nearZone) openPanel(nearZone.id);
   if (e.code === 'KeyT') startLap();
+  if (e.code === 'Equal' || e.code === 'NumpadAdd') setZoom(cam.zoom / 1.2);
+  if (e.code === 'Minus' || e.code === 'NumpadSubtract') setZoom(cam.zoom * 1.2);
+  if (e.code === 'KeyC') resetCam();
 });
 addEventListener('keyup', e => { if (KEYMAP[e.code]) input[KEYMAP[e.code]] = false; });
 addEventListener('blur', () => Object.keys(input).forEach(k => input[k] = false));
@@ -184,7 +218,7 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), groundPlane = new 
 let downAt = null;
 canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', e => {
-  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8 || guide.on) return;
+  if (!downAt || cam.dragging || pointers.size || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8 || guide.on) return;
   ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
   const p = new THREE.Vector3();
@@ -205,6 +239,9 @@ document.addEventListener('click', e => {
   const a = t.dataset.act;
   if (a === 'home') { e.preventDefault(); closePanel(); }
   else if (a === 'fechar') closePanel();
+  else if (a === 'zoom-in') setZoom(cam.zoom / 1.25);
+  else if (a === 'zoom-out') setZoom(cam.zoom * 1.25);
+  else if (a === 'cam-reset') resetCam();
   else if (a === 'guia') { hideIntro(); guide.start(); }
   else if (a === 'guia-sair') guide.stop();
   else if (a === 'guia-next') guide.next();
@@ -348,4 +385,4 @@ boot().catch(err => { console.error(err); $('load-txt').textContent = 'Não deu 
 // WebGL indisponível ou usuário prefere menos movimento: oferece o 2D
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('load-txt').textContent += ' (Prefere menos movimento? A versão 2D está logo abaixo.)';
 
-if (import.meta.env.DEV) window.__dbg = { THREE, vehicle, camera, scene, world, state, guide, selectVehicle };
+if (import.meta.env.DEV) window.__dbg = { THREE, vehicle, camera, scene, world, state, guide, selectVehicle, cam };

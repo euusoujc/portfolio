@@ -10,6 +10,7 @@ const AJUSTE = {
   akira: { rotY: Math.PI / 2, len: 8 },
   f1: { rotY: 0, len: 10 },
   dragao: { rotY: 0, len: 22, voa: 9 },
+  goku: { rotY: 0, len: 6, voa: 3.5 },
 };
 
 const loader = new GLTFLoader();
@@ -19,7 +20,7 @@ const cache = {};
 export function loadModel(url, manager) {
   if (!cache[url]) {
     const l = manager ? new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder) : loader;
-    cache[url] = l.loadAsync(url).then(g => g.scene);
+    cache[url] = l.loadAsync(url).then(g => { g.scene.userData.anims = g.animations; return g.scene; });
   }
   return cache[url];
 }
@@ -27,6 +28,7 @@ export function loadModel(url, manager) {
 export function normalize(model, id) {
   const a = AJUSTE[id] || { rotY: 0, len: 7 };
   const inner = skClone(model);
+  (a.remover || []).forEach(n => inner.getObjectByName(n)?.removeFromParent());
   inner.rotation.y = a.rotY;
   const holder = new THREE.Group(); holder.add(inner);
   holder.updateMatrixWorld(true);
@@ -39,6 +41,7 @@ export function normalize(model, id) {
   const c = b2.getCenter(new THREE.Vector3());
   holder.position.set(-c.x, -b2.min.y, -c.z);
   const out = new THREE.Group(); out.add(holder);
+  out.userData.inner = inner; out.userData.anims = model.userData.anims || [];
   inner.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; if (o.isSkinnedMesh) o.frustumCulled = false; } });
   return out;
 }
@@ -73,6 +76,12 @@ export class Vehicle {
     const model = await loadModel(def.modelo);
     const m = normalize(model, def.id);
     this.tilt.clear(); this.tilt.add(m);
+    // modelos com animação (ex.: dragão negro) tocam em loop
+    this.mixer = null;
+    if (m.userData.anims.length) {
+      this.mixer = new THREE.AnimationMixer(m.userData.inner);
+      m.userData.anims.forEach(c => this.mixer.clipAction(c).play());
+    }
     this.id = def.id; this.voa = (AJUSTE[def.id] || {}).voa || 0;
     this.trailColor.set(def.trilha);
     this.trail = [];
@@ -82,6 +91,7 @@ export class Vehicle {
   stop() { this.target = null; }
 
   update(dt, input, t) {
+    if (this.mixer) this.mixer.update(dt);
     let throttle = 0, steer = 0;
     const manual = input.fwd || input.back || input.left || input.right;
     if (manual) this.target = null;

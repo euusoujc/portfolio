@@ -43,7 +43,7 @@ export function garagem(state) {
     <b style="font-family:var(--head);font-size:20px">${esc(cur.nome)}</b>
     <span style="font-size:14px;color:var(--mut)">${esc(cur.desc)}</span>
     ${stat('VELOCIDADE', cur.stats[0], '#FF3B30')}${stat('ACELERAÇÃO', cur.stats[1], '#FFB020')}${stat('CURVAS', cur.stats[2], '#EDEFF7')}
-    <span class="credit">Modelo: “${esc(cur.credito[0])}”, por ${esc(cur.credito[1])} · <a href="${cur.credito[2]}" target="_blank" rel="noopener">Sketchfab</a> · CC BY</span>
+    <span class="credit">Modelo: “${esc(cur.credito[0])}”, por ${esc(cur.credito[1])} · <a href="${cur.credito[2]}" target="_blank" rel="noopener">Sketchfab</a> · ${cur.credito[3] || 'CC BY'}</span>
   </div>`;
 }
 
@@ -164,9 +164,9 @@ export function radio() {
 }
 
 export function creditos() {
-  return `<div class="card"><span class="mono" style="color:var(--amb)">CRÉDITOS DOS MODELOS 3D · CC BY</span>
-    <ul>${VEICULOS.map(v => `<li>“${esc(v.credito[0])}”, por ${esc(v.credito[1])} · <a href="${v.credito[2]}" target="_blank" rel="noopener">Sketchfab</a></li>`).join('')}</ul>
-    <span class="credit">Os modelos foram otimizados (texturas reduzidas e compressão) para carregar mais rápido. Licença: Creative Commons Attribution.</span></div>`;
+  return `<div class="card"><span class="mono" style="color:var(--amb)">CRÉDITOS DOS MODELOS 3D</span>
+    <ul>${VEICULOS.map(v => `<li>“${esc(v.credito[0])}”, por ${esc(v.credito[1])} · <a href="${v.credito[2]}" target="_blank" rel="noopener">Sketchfab</a> · ${v.credito[3] || 'CC BY'}</li>`).join('')}</ul>
+    <span class="credit">Os modelos foram otimizados (texturas reduzidas e compressão) para carregar mais rápido. Licença: Creative Commons Attribution (CC BY).</span></div>`;
 }
 
 export const PAINEIS = { garagem, torres, dojo, box, arcade, radio };

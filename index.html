@@ -38,8 +38,13 @@
     <div class="hud-card" id="hud-lap" hidden><small>VOLTA</small><b id="hud-lap-time">0:00.000</b></div>
   </div>
 
-  <div class="hint" id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>pilotar</span><i>|</i><kbd>ESPAÇO</kbd><span>turbo</span><i>|</i><span>clique no chão para ir até lá</span></div>
+  <div class="hint" id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>pilotar</span><i>|</i><kbd>ESPAÇO</kbd><span>turbo</span><i>|</i><span>clique no chão para ir até lá</span><i>|</i><span>arraste para girar · roda para zoom</span></div>
   <canvas id="minimap" width="168" height="168" aria-hidden="true"></canvas>
+  <div class="camctl" role="group" aria-label="Câmera">
+    <button data-act="zoom-in" aria-label="Aproximar câmera" title="Aproximar (+)">+</button>
+    <button data-act="zoom-out" aria-label="Afastar câmera" title="Afastar (−)">−</button>
+    <button data-act="cam-reset" aria-label="Recentralizar câmera" title="Recentralizar (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
   <button id="prompt" class="prompt" hidden></button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

@@ -195,3 +195,10 @@ small,.kicker{font-family:var(--mono)}
 }
 body.guiding .top,body.guiding .hud-bl,body.guiding .hint,body.guiding #labels,body.guiding .prompt{display:none!important}
 body.guiding #minimap{bottom:86px}
+#c{touch-action:none}
+.camctl{position:absolute;right:24px;bottom:202px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.camctl button{width:40px;height:40px;border-radius:10px;background:rgba(14,17,32,.9);border:1px solid var(--line);font-family:var(--head);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .15s,transform .15s}
+.camctl button:hover{background:#1A1F38}.camctl button:active{transform:scale(.94)}
+.camctl svg{width:17px;height:17px}
+body.guiding .camctl{bottom:266px}
+@media (max-width:760px){.camctl{right:12px;bottom:132px}.camctl button{width:44px;height:44px}}

@@ -121,6 +121,8 @@ export const VEICULOS = [
     credito: ['2026 Ferrari SF-26', 'Dave Love (@Tyler_Dave)', 'https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7'] },
   { id: 'dragao', nome: 'O dragão', tag: '7 ESFERAS', desc: 'Voe por cima da cidade. Só para quem achou todas as esferas.', img: 'img/dragao.webp', modelo: 'models/dragao.glb', stats: [70, 60, 100], esferas: 7, tipo: 'voo', trilha: 0x5bd48a,
     credito: ['Dragon Ball Z SHENLONG', 'placebo_vscure', 'https://sketchfab.com/3d-models/dragon-ball-z-shenlong-ee561e95bd9642f193fd09e8058f6c2f'] },
+  { id: 'goku', nome: 'Goku na Kintoun', tag: 'NUVEM VOADORA', desc: 'A nuvem dourada passa por cima de tudo. Só quem tem coração puro consegue subir.', img: 'img/goku.webp', modelo: 'models/goku.glb', stats: [80, 85, 90], esferas: 0, tipo: 'voo', trilha: 0xffd27a,
+    credito: ['Son Goku and Kintoun Nimbus', 'Antouss', 'https://sketchfab.com/3d-models/son-goku-and-kintoun-nimbus-0e05229282e644ab978d7d9c09ab4ec2'] },
 ];
 
 // Cada esfera revela um fato verdadeiro.
