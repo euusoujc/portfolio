@@ -117,8 +117,8 @@ export const VEICULOS = [
     credito: ['Kawasaki Ninja H2 [free]', 'Anshuman Dutta', 'https://sketchfab.com/3d-models/kawasaki-ninja-h2-free-0ab38d6e39664b25bfaf9f5c3e0c767c'] },
   { id: 'akira', nome: 'A moto vermelha', tag: '3 ESFERAS', desc: 'Rastro de luz vermelha quando acelera. Homenagem a Akira.', img: 'img/akira.webp', modelo: 'models/akira.glb', stats: [85, 80, 95], esferas: 3, tipo: 'moto', trilha: 0xff3b30,
     credito: ['Akira Bike', 'Ryanwill679/TrashCG', 'https://sketchfab.com/3d-models/akira-bike-a5b1dc49808b40a9b94f9a4a3073d548'] },
-  { id: 'f1', nome: 'Ferrari SF-23', tag: 'TIME ATTACK', desc: 'Feito para bater o tempo de volta.', img: 'img/f1.webp', modelo: 'models/f1.glb', stats: [100, 100, 60], esferas: 0, tipo: 'carro', trilha: 0xff3b30, opcional: true,
-    credito: ['Scuderia Ferrari F1 SF23 2023', 'Redgrund', 'https://sketchfab.com/3d-models/scuderia-ferrari-f1-sf23-2023-ecb0f812bc454331bbe721655b0780ec'] },
+  { id: 'f1', nome: 'Ferrari SF-26', tag: 'TIME ATTACK', desc: 'Feito para bater o tempo de volta.', img: 'img/f1.webp', modelo: 'models/f1.glb', stats: [100, 100, 60], esferas: 0, tipo: 'carro', trilha: 0xff3b30, opcional: true,
+    credito: ['2026 Ferrari SF-26', 'Dave Love (@Tyler_Dave)', 'https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7'] },
   { id: 'dragao', nome: 'O dragão', tag: '7 ESFERAS', desc: 'Voe por cima da cidade. Só para quem achou todas as esferas.', img: 'img/dragao.webp', modelo: 'models/dragao.glb', stats: [70, 60, 100], esferas: 7, tipo: 'voo', trilha: 0x5bd48a,
     credito: ['Dragon Ball Z SHENLONG', 'placebo_vscure', 'https://sketchfab.com/3d-models/dragon-ball-z-shenlong-ee561e95bd9642f193fd09e8058f6c2f'] },
 ];

@@ -4,6 +4,6 @@ Rodar: `npm install` e depois `npm run dev`. Publicar no GitHub Pages: `npm run 
 
 - Textos: `src/content.js`
 - Foto: coloque em `public/img/foto.jpg`
-- Ferrari: exporte o glTF do Sketchfab, rode `npx gltf-transform optimize entrada.glb public/models/f1.glb --texture-compress webp --texture-size 1024 --compress meshopt`. O site libera o carro sozinho quando o arquivo existe.
+- Para trocar um modelo: baixe o glTF do Sketchfab e rode `npx gltf-transform optimize entrada.glb public/models/NOME.glb --texture-compress webp --texture-size 1024 --compress meshopt`.
 
-Modelos 3D (CC BY, Sketchfab): Kawasaki Ninja H2 [free] por Anshuman Dutta · Akira Bike por Ryanwill679/TrashCG · Dragon Ball Z SHENLONG por placebo_vscure · Scuderia Ferrari F1 SF23 2023 por Redgrund.
+Modelos 3D (CC BY, Sketchfab): Kawasaki Ninja H2 [free] por Anshuman Dutta · Akira Bike por Ryanwill679/TrashCG · Dragon Ball Z SHENLONG por placebo_vscure · 2026 Ferrari SF-26 por Dave Love (@Tyler_Dave).

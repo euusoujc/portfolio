@@ -136,9 +136,9 @@ export function box() {
   <span class="p-kicker">DISTRITO 04 · PIT LANE</span>
   <h1 class="p-h1" id="panel-title">Projetos</h1>
   <p class="p-lead" style="color:var(--mut)">Cada box guarda um projeto. Os boxes acesos (P1 a P3) são os destaques do grid de largada.</p>
-  <img src="img/f1.webp" alt="Ferrari SF-23 no box" style="width:100%;max-width:520px;align-self:center;filter:drop-shadow(0 14px 18px rgba(0,0,0,.7))">
+  <img src="img/f1.webp" alt="Ferrari no box" style="width:100%;max-width:520px;align-self:center;filter:drop-shadow(0 14px 18px rgba(0,0,0,.7))">
   <div class="grid2">${cards}</div>
-  <span class="credit">Ferrari: “Scuderia Ferrari F1 SF23 2023”, por Redgrund · CC BY · Sketchfab</span>`;
+  <span class="credit">Ferrari: “2026 Ferrari SF-26”, por Dave Love · CC BY · Sketchfab</span>`;
 }
 
 export function arcade() {
