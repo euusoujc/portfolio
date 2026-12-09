@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julio Salvino · Portfolio</title>
+<meta name="description" content="Portfolio de Julio Salvino: ciência de dados e risco de crédito, num mundo 3D para explorar de moto.">
+<meta name="theme-color" content="#07080F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="c" aria-label="Mundo 3D do portfolio. Use as setas ou WASD para pilotar."></canvas>
+  <div id="labels" aria-hidden="false"></div>
+
+  <header class="top">
+    <a class="logo" href="#" data-act="home" aria-label="Julio Salvino, início">
+      <span class="logo-mark">JC</span>
+      <span class="logo-txt"><b>JULIO SALVINO</b><small>PORTFOLIO</small></span>
+    </a>
+    <nav class="nav" aria-label="Distritos" id="nav"></nav>
+    <div class="top-actions">
+      <button class="btn amb" data-act="guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>MODO GUIA</button>
+      <a class="btn red" href="cv/Curriculo_Julio_Salvino.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>BAIXAR CV</a>
+    </div>
+  </header>
+
+  <div class="hud-bl">
+    <div class="hud-card veh">
+      <img id="hud-veh-img" src="img/h2.webp" alt="">
+      <div><small>VEÍCULO</small><b id="hud-veh-name">Ninja H2</b><button class="link" data-open="garagem" data-scroll="veiculos">TROCAR →</button></div>
+    </div>
+    <div class="hud-card"><small>VELOCIDADE</small><b><span id="hud-speed">000</span> <i>km/h</i></b></div>
+    <div class="hud-card"><small>ESFERAS</small><div class="orbs" id="hud-orbs"></div></div>
+    <div class="hud-card" id="hud-lap" hidden><small>VOLTA</small><b id="hud-lap-time">0:00.000</b></div>
+  </div>
+
+  <div class="hint" id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>pilotar</span><i>|</i><kbd>ESPAÇO</kbd><span>turbo</span><i>|</i><span>clique no chão para ir até lá</span></div>
+  <canvas id="minimap" width="168" height="168" aria-hidden="true"></canvas>
+  <button id="prompt" class="prompt" hidden></button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <aside id="panel" class="panel" hidden aria-modal="false" role="dialog" aria-labelledby="panel-title">
+    <button class="close" data-act="fechar" aria-label="Fechar painel">✕</button>
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+
+  <div id="guide" class="guide" hidden>
+    <div class="gbar top-bar">
+      <span class="tag amb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>MODO GUIA</span>
+      <div class="steps" id="guide-steps"></div>
+      <button class="btn ghost" data-act="guia-sair">SAIR DO TOUR</button>
+    </div>
+    <svg class="pointer" id="guide-pointer" aria-hidden="true"><line id="gp-line"/><circle id="gp-dot" r="6"/></svg>
+    <div class="guide-card" id="guide-card" hidden></div>
+    <div class="gbar bottom-bar"><span class="tag red">NARRAÇÃO</span><span id="guide-caption"></span><span class="keys"><kbd>←</kbd><kbd>→</kbd> navegar</span></div>
+  </div>
+
+  <div id="wish" class="wish" hidden role="dialog" aria-labelledby="wish-title">
+    <h2 id="wish-title">Você juntou as 7 esferas. Faça um pedido.</h2>
+    <p>Qualquer pedido é atendido. Até contratar alguém.</p>
+    <div class="row">
+      <a class="btn amb" href="cv/Curriculo_Julio_Salvino.pdf" download>BAIXAR MEU CURRÍCULO (PDF)</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/julio-salvino/" target="_blank" rel="noopener">ME CHAMAR NO LINKEDIN</a>
+      <a class="btn ghost" href="https://github.com/euusoujc" target="_blank" rel="noopener">VER MEU GITHUB</a>
+      <button class="btn ghost" data-act="wish-fechar">VOAR COM O DRAGÃO</button>
+    </div>
+    <small>Modelo: “Dragon Ball Z SHENLONG”, por placebo_vscure · CC BY · Sketchfab</small>
+  </div>
+
+  <div id="intro" class="intro">
+    <div class="intro-card">
+      <span class="kicker">CIÊNCIA DE DADOS · RISCO DE CRÉDITO</span>
+      <h1>Oi, eu sou<br>o Julio.</h1>
+      <p>Sobe na moto e explora a cidade: cada distrito é uma parte da minha história. Sem tempo? O modo guia te leva por tudo em 3 minutos.</p>
+      <div class="loadbar"><div id="load-fill"></div></div>
+      <div class="row" id="intro-actions" hidden>
+        <button class="btn red big" data-act="explorar">EXPLORAR</button>
+        <button class="btn amb big" data-act="guia">MODO GUIA</button>
+        <button class="btn ghost big" data-act="modo2d">VERSÃO 2D</button>
+      </div>
+      <small id="load-txt">Carregando a cidade…</small>
+    </div>
+  </div>
+
+  <main id="page2d" class="page2d" hidden></main>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
